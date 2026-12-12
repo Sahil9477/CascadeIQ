@@ -1,0 +1,169 @@
+{
+  "neighborhood": "Ballard",
+  "address": "2205 NW Market St, Seattle, WA 98107",
+  "district": "District 6",
+  "council_member": "District 6 — Dan Strauss",
+  "council_email": "dan.strauss@seattle.gov",
+  "generated_at": "2026-12-12T11:45:00-08:00",
+  "cards": [
+    {
+      "id": "proj-ballard-link-deis",
+      "title": "Ballard Link Light Rail DEIS comment window now open",
+      "category": "Transit & Rail",
+      "whats_happening": "Sound Transit and the FTA opened the Draft Environmental Impact Statement (DEIS) public comment period on Dec 11, evaluating station locations near 15th Ave NW vs. 14th Ave NW, Salmon Bay crossing options, and funding plans for the Ballard Link Extension.",
+      "why_it_matters": "Station placement and tunnel portals determine walking transfers to Market St buses, local business impacts, and whether Ballard opens with the rest of the line or faces later funding delays. An in-person Ballard hearing is set for Jan 12, 2027 at the National Nordic Museum.",
+      "deadline": "2027-02-09",
+      "how_to_act": "Submit DEIS comment",
+      "council_member": "District 6 — Dan Strauss",
+      "council_email": "ballardlink@soundtransit.org",
+      "project_number": "ST-BLE-DEIS-2026",
+      "sources": [
+        {
+          "title": "Sound Transit — Ballard Link Extension Online Open House & Comment Form",
+          "url": "https://ballardlink.participate.online"
+        },
+        {
+          "title": "Sound Transit — Ballard Link Extension Project Page",
+          "url": "https://www.soundtransit.org/system-expansion/ballard-link-extension"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "DEIS",
+          "plain_english": "Draft Environmental Impact Statement — the formal study comparing station sites, bridge or tunnel designs, traffic impacts, and construction noise before Sound Transit picks a final route.",
+          "plain_spanish": "Declaración Preliminar de Impacto Ambiental (DEIS): estudio oficial que compara ubicaciones de estaciones, puentes o túneles e impactos antes de elegir la ruta final."
+        },
+        {
+          "term": "FTA",
+          "plain_english": "Federal Transit Administration — the federal agency reviewing the project for environmental compliance and grant eligibility.",
+          "plain_spanish": "Administración Federal de Tránsito (FTA): agencia federal que revisa el cumplimiento ambiental y el financiamiento del proyecto."
+        }
+      ],
+      "es": {
+        "title": "Abierto el período de comentarios del tren ligero Ballard Link (DEIS)",
+        "category": "Tránsito y Tren",
+        "whats_happening": "Sound Transit y la FTA abrieron el 11 de diciembre el período de comentarios públicos del DEIS, evaluando estaciones cerca de 15th Ave NW frente a 14th Ave NW, opciones para cruzar Salmon Bay y planes de financiamiento.",
+        "why_it_matters": "La ubicación de la estación define las conexiones a pie con autobuses en Market St y el futuro de la extensión hasta Ballard. Habrá audiencia presencial en Ballard el 12 de enero de 2027 en el National Nordic Museum.",
+        "how_to_act": "Enviar comentario sobre el DEIS"
+      }
+    },
+    {
+      "id": "proj-3039108-lu",
+      "title": "2401 NW Market St — 8-story, 178-unit mixed-use permit review",
+      "category": "Housing & Zoning",
+      "whats_happening": "SDCI has issued the Master Use Permit (3039108-LU) and demolition permit (6878351-DM) for an 8-story, 178-apartment building with ground-floor retail and 113 parking stalls on the former Market Arms site, while construction permit 6878350-CN undergoes city correction review.",
+      "why_it_matters": "Right at the heart of NW Market St, this project will reshape pedestrian flow, alley delivery staging, and ground-level retail next to high-frequency transit. Neighbors can track shoring and construction mitigation conditions with District 6.",
+      "deadline": "Ongoing",
+      "how_to_act": "Message District 6 on construction impacts",
+      "council_member": "District 6 — Dan Strauss",
+      "council_email": "dan.strauss@seattle.gov",
+      "project_number": "3039108-LU",
+      "sources": [
+        {
+          "title": "Seattle Services Portal — Project #3039108-LU & #6878350-CN",
+          "url": "https://cosaccela.seattle.gov/portal/"
+        },
+        {
+          "title": "SDCI — Land Use & Construction Permit Lookup",
+          "url": "https://www.seattle.gov/sdci/permits"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "SDCI",
+          "plain_english": "Seattle Department of Construction & Inspections — the city agency that reviews building plans, issues permits, and checks safety and zoning rules.",
+          "plain_spanish": "Departamento de Construcción e Inspecciones de Seattle (SDCI): la agencia municipal que revisa planos, otorga permisos y vigila la zonificación."
+        },
+        {
+          "term": "Master Use Permit",
+          "plain_english": "Also called a MUP — Seattle's main land-use approval setting a building's height, bulk, retail frontage, and environmental conditions before construction permits are finalized.",
+          "plain_spanish": "Permiso de Uso Maestro (MUP): aprobación principal de uso de suelo que fija altura, diseño urbano y condiciones antes de construir."
+        }
+      ],
+      "es": {
+        "title": "2401 NW Market St — Revisión de edificio de 8 pisos y 178 viviendas",
+        "category": "Vivienda y Zonificación",
+        "whats_happening": "SDCI emitió el Permiso de Uso Maestro (3039108-LU) y el permiso de demolición (6878351-DM) para un edificio de 8 pisos con 178 apartamentos y locales comerciales en el antiguo sitio de Market Arms, mientras el permiso 6878350-CN sigue en revisión técnica.",
+        "why_it_matters": "Ubicado en pleno corredor de NW Market St, cambiará el flujo peatonal, la carga en el callejón y los comercios locales. Los vecinos pueden pedir medidas claras de seguridad peatonal durante la obra.",
+        "how_to_act": "Escribir al Distrito 6 sobre la obra"
+      }
+    },
+    {
+      "id": "proj-sdot-bgt-60",
+      "title": "Burke-Gilman Missing Link — NW Market St & Leary Ave 60% design",
+      "category": "Streets & Trails",
+      "whats_happening": "SDOT reached 60% design on the alternative Ballard trail route along NW Market St (24th Ave NW to Leary Ave NW), Leary Ave NW, and 17th Ave NW, featuring brick-red trail pavement, raised intersection crossings, water main upgrades, and a redesigned signal at Leary Ave NW & 17th Ave NW.",
+      "why_it_matters": "The design replaces decades of stalled Shilshole proposals with curb-to-curb paving on Market St and restricts southbound turns from 17th Ave NW onto Leary. Local input now shapes sidewalk widths, loading access, and intersection timing before 90% design.",
+      "deadline": "2027-01-20",
+      "how_to_act": "Share feedback with SDOT & District 6",
+      "council_member": "District 6 — Dan Strauss",
+      "council_email": "dan.strauss@seattle.gov",
+      "project_number": "SDOT-BGT-ML-60",
+      "sources": [
+        {
+          "title": "SDOT — Burke-Gilman Trail Extension Project",
+          "url": "https://www.seattle.gov/transportation/projects-and-programs/programs/bike-program/burke-gilman-trail-extension"
+        },
+        {
+          "title": "MyBallard — Burke-Gilman Missing Link Route Coverage",
+          "url": "https://www.myballard.com/"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "60% design",
+          "plain_english": "An engineering milestone where curb lines, signals, and lane widths are drafted in detail, leaving one major window for neighborhood adjustments before 90% final blueprints.",
+          "plain_spanish": "Diseño al 60%: etapa técnica donde se definen aceras, semáforos y carriles, permitiendo aún ajustes vecinales antes de los planos finales."
+        },
+        {
+          "term": "SDOT",
+          "plain_english": "Seattle Department of Transportation — manages city streets, sidewalks, traffic signals, bus lanes, and bike trails.",
+          "plain_spanish": "Departamento de Transporte de Seattle (SDOT): administra calles, aceras, semáforos, carriles de autobús y ciclovías."
+        }
+      ],
+      "es": {
+        "title": "Burke-Gilman Missing Link — Diseño al 60% en NW Market St y Leary Ave",
+        "category": "Calles y Ciclovías",
+        "whats_happening": "SDOT alcanzó el 60% de diseño para la ruta alternativa en Ballard por NW Market St, Leary Ave NW y 17th Ave NW, incluyendo pavimento rojo diferenciado, cruces elevados y un semáforo rediseñado en Leary Ave NW y 17th Ave NW.",
+        "why_it_matters": "Incluye repavimentación completa en Market St (entre 24th y Leary) y restringe giros hacia el sur en 17th Ave NW hacia Leary. Los comentarios actuales influyen antes de llegar al diseño final del 90%.",
+        "how_to_act": "Enviar opinión a SDOT y Distrito 6"
+      }
+    },
+    {
+      "id": "proj-kanape-904",
+      "title": "904 NW Market St — 6-story workforce housing & Douglas fir protection",
+      "category": "Housing & Zoning",
+      "whats_happening": "SDCI granted conditional design review approval for a 6-story, 171-unit apartment building at 904 NW Market St enrolled in Seattle's Multi-Family Tax Exemption (MFTE) program, structured around preserving a 75-foot Douglas fir and mature street oaks.",
+      "why_it_matters": "Adds rent-restricted workforce apartments near Market St transit while testing how Seattle's updated tree protection and One Seattle Plan housing rules balance density and neighborhood canopy.",
+      "deadline": "Ongoing",
+      "how_to_act": "Track permit conditions",
+      "council_member": "District 6 — Dan Strauss",
+      "council_email": "dan.strauss@seattle.gov",
+      "project_number": "SDCI-904-MARKET",
+      "sources": [
+        {
+          "title": "MyBallard — 904 NW Market St Tree & Housing Coverage",
+          "url": "https://www.myballard.com/"
+        },
+        {
+          "title": "Seattle Office of Housing — MFTE Program Overview",
+          "url": "https://www.seattle.gov/housing/housing-developers/multifamily-tax-exemption"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "MFTE",
+          "plain_english": "Multi-Family Tax Exemption — a Seattle program that gives developers a property tax break in exchange for keeping 20–25% of apartments affordable for moderate-income workers.",
+          "plain_spanish": "Exención Fiscal Multifamiliar (MFTE): programa de Seattle que exige mantener entre 20% y 25% de los apartamentos a precios accesibles para trabajadores."
+        }
+      ],
+      "es": {
+        "title": "904 NW Market St — Vivienda de 6 pisos y protección de abeto Douglas",
+        "category": "Vivienda y Zonificación",
+        "whats_happening": "SDCI otorgó aprobación condicional de diseño para un edificio de 6 pisos y 171 apartamentos en 904 NW Market St bajo el programa de vivienda laboral MFTE, preservando un abeto Douglas de 75 pies y robles maduros.",
+        "why_it_matters": "Suma vivienda con renta regulada cerca del corredor Market St mientras aplica las reglas de protección arbórea y el Plan One Seattle.",
+        "how_to_act": "Seguir condiciones del permiso"
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #f9f9f7;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f3f2ee;
+  --border-hairline: #e5e4de;
+  --border-strong: #cfcdc4;
+  --ink-primary: #141413;
+  --ink-secondary: #575652;
+  --ink-muted: #84827b;
+  --accent-primary: #2558b8;
+  --accent-tint: #eef3fc;
+  --accent-border: #d0def8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code,
+pre,
+kbd,
+.font-mono {
+  font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+::selection {
+  background-color: var(--accent-tint);
+  color: var(--ink-primary);
+}
