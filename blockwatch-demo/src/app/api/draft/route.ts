@@ -1,6 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import type { CivicCard, CommentStance, CommentTone, DraftedComment, Language } from "@/types/brief";
-import { runLiveClaudeDraft } from "@/lib/liveClients";
+import {
+  checkRateLimit,
+  clampString,
+  clientKey,
+  readJsonBody,
+  sanitizeEmail,
+} from "@/lib/safe";
 
 interface DraftBody {
   card: CivicCard;
@@ -8,7 +14,6 @@ interface DraftBody {
   stance?: CommentStance;
   tone?: CommentTone;
   language?: Language;
-  mode?: "cached" | "live";
 }
 
 function buildDeterministicDraft({
@@ -18,16 +23,23 @@ function buildDeterministicDraft({
   tone = "neighbor",
   language = "en",
 }: DraftBody): DraftedComment {
-  const recipientEmail = card.council_email || "dan.strauss@seattle.gov";
-  const isSoundTransit = recipientEmail.includes("soundtransit.org");
+  const recipientEmail = sanitizeEmail(card.council_email, "dan.strauss@seattle.gov");
+  const isSoundTransit = recipientEmail.toLowerCase().includes("soundtransit.org");
   const recipientName = isSoundTransit
-    ? `Sound Transit Ballard Link Team (cc: ${card.council_member || "District 6"})`
-    : card.council_member || "District 6";
-  const projectNumber = card.project_number;
-  const blockLine = address?.trim() || "Ballard";
+    ? `Sound Transit Ballard Link Team (cc: ${clampString(card.council_member, 80, "District 6")})`
+    : clampString(card.council_member, 80, "District 6");
+  const projectNumber = clampString(card.project_number, 64, "N/A");
+  const blockLine = clampString(address, 200, "Ballard");
+  const title = clampString(card.title, 200, "Project update");
+  const deadline = clampString(card.deadline, 32, "");
+
+  const safeStance: CommentStance =
+    stance === "support" || stance === "question" || stance === "concern" ? stance : "concern";
+  const safeTone: CommentTone =
+    tone === "concise" || tone === "detailed" || tone === "neighbor" ? tone : "neighbor";
 
   if (language === "es") {
-    const titleEs = card.es?.title || card.title;
+    const titleEs = clampString(card.es?.title, 200, title);
     const stanceSentenceEs: Record<CommentStance, string> = {
       concern:
         "Comparto mi preocupación sobre el impacto en el tráfico peatonal, la visibilidad en los cruces y la pérdida de estacionamiento o árboles en la cuadra.",
@@ -37,9 +49,9 @@ function buildDeterministicDraft({
         "Solicito aclaración pública sobre las medidas de mitigación de ruido, horarios de construcción y acceso seguro para peatones durante la obra.",
     };
     const closingEs =
-      tone === "concise"
+      safeTone === "concise"
         ? "Gracias por registrar este comentario antes de la fecha límite."
-        : tone === "detailed"
+        : safeTone === "detailed"
           ? "Le pido que el equipo de SDCI y SDOT publique respuestas específicas sobre seguridad peatonal, carga en el callejón y cobertura arbórea antes de cerrar la revisión."
           : "Agradezco mucho que incluya la perspectiva de quienes caminamos y vivimos en esta cuadra todos los días.";
 
@@ -49,9 +61,9 @@ function buildDeterministicDraft({
       body: [
         `Estimado/a representante (${recipientName}):`,
         "",
-        `Le escribo como residente cerca de ${blockLine} respecto al Proyecto #${projectNumber}: ${titleEs} (fecha límite: ${card.deadline}).`,
+        `Le escribo como residente cerca de ${blockLine} respecto al Proyecto #${projectNumber}: ${titleEs} (fecha límite: ${deadline}).`,
         "",
-        stanceSentenceEs[stance],
+        stanceSentenceEs[safeStance],
         "",
         closingEs,
         "",
@@ -71,21 +83,21 @@ function buildDeterministicDraft({
   };
 
   const closingEn =
-    tone === "concise"
+    safeTone === "concise"
       ? "Thank you for entering this comment into the official record."
-      : tone === "detailed"
+      : safeTone === "detailed"
         ? "Specifically, please confirm how SDCI and SDOT will audit curb-lane sightlines, loading bay hours, and ADA sidewalk clearances during both construction and operation."
         : "As someone who walks this corridor daily, I appreciate your office making sure nearby residents are heard before the design locks.";
 
   return {
     to: recipientEmail,
-    subject: `Public Comment — Project #${projectNumber} (${card.title})`,
+    subject: `Public Comment — Project #${projectNumber} (${title})`,
     body: [
       `Dear ${recipientName},`,
       "",
-      `I am writing as a resident near ${blockLine} regarding Project #${projectNumber}: ${card.title} (public comment deadline: ${card.deadline}).`,
+      `I am writing as a resident near ${blockLine} regarding Project #${projectNumber}: ${title} (public comment deadline: ${deadline}).`,
       "",
-      stanceSentenceEn[stance],
+      stanceSentenceEn[safeStance],
       "",
       closingEn,
       "",
@@ -96,39 +108,24 @@ function buildDeterministicDraft({
 }
 
 export async function POST(req: NextRequest) {
-  const payload = (await req.json()) as DraftBody;
+  const rl = checkRateLimit(`draft:${clientKey(req)}`, 20);
+  if (!rl.ok) {
+    return NextResponse.json(
+      { error: "Too many requests" },
+      { status: 429, headers: { "Retry-After": String(rl.retryAfterSec) } }
+    );
+  }
+
+  const parsed = await readJsonBody<DraftBody>(req, 16_384);
+  if (!parsed.ok) {
+    return NextResponse.json({ error: parsed.error }, { status: parsed.status });
+  }
+
+  const payload = parsed.data;
   if (!payload?.card?.title) {
     return NextResponse.json({ error: "Missing card payload" }, { status: 400 });
   }
 
-  const defaultLive = (process.env.USE_CACHED_DEMO ?? "true").toLowerCase() === "false";
-  const shouldTryLive = payload.mode ? payload.mode === "live" : defaultLive;
-  const backendUrl = process.env.BACKEND_URL || "http://localhost:8000";
-
-  if (shouldTryLive) {
-    try {
-      const res = await fetch(`${backendUrl}/api/draft`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-        signal: AbortSignal.timeout(12000),
-      });
-      if (res.ok) {
-        return NextResponse.json(await res.json());
-      }
-    } catch {
-      // Try direct Claude API fallback if ANTHROPIC_API_KEY is present
-    }
-
-    try {
-      const directDraft = await runLiveClaudeDraft(payload);
-      if (directDraft) {
-        return NextResponse.json(directDraft);
-      }
-    } catch {
-      // Fallback to deterministic draft
-    }
-  }
-
+  // Deterministic draft only — no live Anthropic / backend calls from this host.
   return NextResponse.json(buildDeterministicDraft(payload));
 }

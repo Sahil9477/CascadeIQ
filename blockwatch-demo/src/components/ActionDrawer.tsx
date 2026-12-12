@@ -17,6 +17,7 @@ import type {
   Language,
 } from "@/types/brief";
 import { UI_COPY } from "@/lib/i18n";
+import { sanitizeEmail, sanitizeHttpUrl } from "@/lib/safe";
 
 export type DrawerMode = "draft" | "sources" | null;
 
@@ -99,15 +100,20 @@ export function ActionDrawer({
     }
   };
 
-  const mailtoHref = `mailto:${encodeURIComponent(draft.to)}?subject=${encodeURIComponent(
+  const safeTo = sanitizeEmail(draft.to);
+  const mailtoHref = `mailto:${encodeURIComponent(safeTo)}?subject=${encodeURIComponent(
     draft.subject
   )}&body=${encodeURIComponent(draft.body)}`;
 
-  const uniqueSources = showAllSources || !card
+  const uniqueSources = (showAllSources || !card
     ? Array.from(
         new Map(allCards.flatMap((c) => c.sources).map((s) => [s.url, s])).values()
       )
-    : card.sources;
+    : card.sources
+  ).flatMap((s) => {
+    const url = sanitizeHttpUrl(s.url);
+    return url ? [{ ...s, url }] : [];
+  });
 
   return (
     <div
